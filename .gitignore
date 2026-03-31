@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documentation and project files
+*.md
+*.pdf
+*.docx
+*.html
+/docs/
