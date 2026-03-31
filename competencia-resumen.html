@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 1080px 6000px; margin: 0; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; width: 1080px; }
+  .page { width: 1080px; padding: 48px; background: linear-gradient(165deg, #0f0f1a 0%, #0a0a0a 40%, #0d1117 100%); position: relative; overflow: hidden; }
+  .page::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%); pointer-events: none; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+  .logo { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+  .logo span { color: #818cf8; }
+  .date { font-size: 12px; color: #6b7280; font-weight: 500; }
+  h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; line-height: 1.1; }
+  .subtitle { font-size: 14px; color: #9ca3af; margin-bottom: 36px; }
+  .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #818cf8; margin-bottom: 14px; margin-top: 4px; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(129,140,248,0.3), transparent); }
+
+  .insights-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .insight-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 16px; text-align: center; }
+  .insight-number { font-size: 36px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 4px; }
+  .insight-number.purple { color: #818cf8; }
+  .insight-number.green { color: #34d399; }
+  .insight-number.amber { color: #fbbf24; }
+  .insight-label { font-size: 11px; color: #9ca3af; font-weight: 500; line-height: 1.3; }
+
+  .competitors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .comp-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 14px 16px; }
+  .comp-card.highlight { border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.04); }
+  .comp-card.model { border-color: rgba(129,140,248,0.3); background: rgba(129,140,248,0.04); }
+  .comp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .comp-name { font-size: 15px; font-weight: 700; }
+  .comp-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-ar { background: rgba(96,165,250,0.15); color: #60a5fa; }
+  .badge-latam { background: rgba(52,211,153,0.15); color: #34d399; }
+  .badge-global { background: rgba(251,191,36,0.15); color: #fbbf24; }
+  .badge-threat { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .badge-model { background: rgba(129,140,248,0.15); color: #818cf8; }
+  .comp-meta { font-size: 11px; color: #6b7280; margin-bottom: 4px; line-height: 1.3; }
+  .comp-price { font-size: 12px; color: #d1d5db; font-weight: 500; }
+  .comp-price strong { color: #fff; font-weight: 700; }
+  .comp-tags { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .tag { font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.06); color: #9ca3af; font-weight: 500; }
+  .tag.yes { background: rgba(52,211,153,0.12); color: #34d399; }
+  .tag.no { background: rgba(239,68,68,0.08); color: #ef4444; }
+
+  table.pricing { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 24px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); font-size: 12px; }
+  table.pricing th { background: rgba(255,255,255,0.04); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; padding: 10px 12px; text-align: left; }
+  table.pricing td { padding: 9px 12px; border-top: 1px solid rgba(255,255,255,0.04); color: #d1d5db; }
+  table.pricing tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+
+  .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .opp-card { background: rgba(129,140,248,0.04); border: 1px solid rgba(129,140,248,0.12); border-radius: 10px; padding: 14px 16px; }
+  .opp-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .opp-desc { font-size: 11px; color: #9ca3af; line-height: 1.35; }
+
+  .warn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .warn-card { background: rgba(239,68,68,0.03); border: 1px solid rgba(239,68,68,0.12); border-radius: 10px; padding: 14px 16px; }
+  .warn-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; color: #fca5a5; }
+  .warn-desc { font-size: 11px; color: #9ca3af; line-height: 1.35; }
+
+  .callout { background: rgba(129,140,248,0.06); border: 1px solid rgba(129,140,248,0.2); border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; }
+  .callout-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #818cf8; }
+  .callout-text { font-size: 12px; color: #d1d5db; line-height: 1.5; }
+  .callout-text strong { color: #fff; }
+
+  .footer { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer p { font-size: 11px; color: #4b5563; }
+
+  .page-break { page-break-before: always; padding-top: 48px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="header">
+    <div class="logo">RESERVA<span>+</span></div>
+    <div class="date">Marzo 2026 &bull; Confidencial</div>
+  </div>
+  <h1>Informe Competitivo</h1>
+  <p class="subtitle">Mercado de reservas para negocios de servicios &mdash; Argentina, LATAM y mundo</p>
+
+  <div class="insights-grid">
+    <div class="insight-card">
+      <div class="insight-number purple">&lt;10%</div>
+      <div class="insight-label">de SMBs en LATAM usan<br>software de reservas hoy</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number green">20+</div>
+      <div class="insight-label">players en Argentina<br>ninguno dominante multi-vertical</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-number amber">0</div>
+      <div class="insight-label">marketplaces horizontales<br>de servicios en LATAM</div>
+    </div>
+  </div>
+
+  <!-- FRESHA DEEP DIVE -->
+  <div class="section-label">Modelo de referencia: Fresha</div>
+  <div class="comp-card model" style="margin-bottom: 12px;">
+    <div class="comp-header">
+      <div class="comp-name">Fresha &mdash; Ya NO es gratis (cambio en 2025)</div>
+      <span class="comp-badge badge-model">Modelo a estudiar</span>
+    </div>
+    <div class="comp-meta">120K+ negocios &bull; 120+ paises &bull; Opera en Argentina con precios en ARS &bull; Solo belleza/wellness</div>
+    <div style="margin-top: 10px;">
+      <div style="font-size: 10px; color: #818cf8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Como gana plata Fresha (4 fuentes)</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 3px;">1. Suscripcion mensual</div>
+          <div style="font-size: 11px; color: #9ca3af; line-height: 1.35;">USD 19.95/mes (1 persona) o USD 14.95 por cada profesional con agenda. Salon de 5 personas = <strong style="color:#fff">~USD 75/mes</strong></div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 3px;">2. Comision por cliente nuevo</div>
+          <div style="font-size: 11px; color: #9ca3af; line-height: 1.35;"><strong style="color:#fff">20% de la 1ra cita</strong> si el cliente descubrio el negocio via Fresha (min USD 6). Visitas siguientes: 0%. Si llego por tu link: 0%.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 3px;">3. Procesamiento de pagos</div>
+          <div style="font-size: 11px; color: #9ca3af; line-height: 1.35;">Obliga a usar su procesador (no acepta MP ni Stripe). Cobra <strong style="color:#fff">~2.2-2.8% + USD 0.20</strong> por cada pago con tarjeta.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px;">
+          <div style="font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 3px;">4. Add-ons opcionales</div>
+          <div style="font-size: 11px; color: #9ca3af; line-height: 1.35;">Fidelizacion USD 59.95/local/mes, reportes avanzados USD 9.95/miembro/mes, Google reviews USD 14.95/local/mes, SMS/WhatsApp extra por mensaje.</div>
+        </div>
+      </div>
+      <div style="margin-top: 8px; background: rgba(239,68,68,0.06); border-radius: 8px; padding: 8px 12px; font-size: 11px; color: #fca5a5;">
+        <strong>Costo real total:</strong> Un salon de 5 personas termina pagando <strong>USD 270-390/mes</strong> (suscripcion + pagos + marketplace + add-ons), no los USD 75 que parece.
+      </div>
+    </div>
+    <div class="comp-tags" style="margin-top: 8px;">
+      <span class="tag yes">Marketplace masivo</span>
+      <span class="tag yes">20% solo 1ra cita nuevos</span>
+      <span class="tag yes">0% recurrentes</span>
+      <span class="tag no">Solo belleza</span>
+      <span class="tag no">Lock-in pagos</span>
+      <span class="tag no">Dificil exportar datos</span>
+    </div>
+  </div>
+
+  <!-- ARGENTINA GENERALISTAS -->
+  <div class="section-label">Argentina &mdash; Generalistas</div>
+  <div class="competitors-grid">
+    <div class="comp-card">
+      <div class="comp-header">
+        <div class="comp-name">ReservaSimple</div>
+        <span class="comp-badge badge-ar">4.200 negocios</span>
+      </div>
+      <div class="comp-meta">Multi-vertical &bull; 14+ paises &bull; 4.9 estrellas</div>
+      <div class="comp-price">Free (30/mes) &bull; Premium <strong>USD 13.99/mes</strong></div>
+      <div class="comp-tags">
+        <span class="tag no">Sin marketplace</span>
+        <span class="tag yes">MercadoPago</span>
+        <span class="tag yes">WhatsApp (premium)</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">
+        <div class="comp-name">Turnito</div>
+        <span class="comp-badge badge-ar">50K usuarios</span>
+      </div>
+      <div class="comp-meta">Multi-vertical &bull; 9 paises LATAM &bull; Sin registro para reservar</div>
+      <div class="comp-price">Free (100/mes) &bull; Pago: <strong>ARS 14.400/mes o 5% comision</strong></div>
+      <div class="comp-tags">
+        <span class="tag no">Sin marketplace</span>
+        <span class="tag yes">MercadoPago</span>
+        <span class="tag yes">WhatsApp</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">
+        <div class="comp-name">YaTurno</div>
+        <span class="comp-badge badge-ar">750 prof.</span>
+      </div>
+      <div class="comp-meta">Multi-vertical &bull; Google Meet integrado</div>
+      <div class="comp-price">Free (30/mes + 4% comision) &bull; Premium <strong>ARS 14.000/mes</strong></div>
+      <div class="comp-tags">
+        <span class="tag no">Sin marketplace</span>
+        <span class="tag yes">MercadoPago</span>
+        <span class="tag yes">WhatsApp (premium)</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-header">
+        <div class="comp-name">AgendaPro AR</div>
+        <span class="comp-badge badge-threat">USD 35M funding</span>
+      </div>
+      <div class="comp-meta">Chile HQ &bull; 20K+ negocios LATAM &bull; 135K profesionales &bull; Belleza/salud</div>
+      <div class="comp-price">ARS 11.900-229.900/mes &bull; WhatsApp: <strong>add-on ARS 7.900/mes</strong></div>
+      <div class="comp-tags">
+        <span class="tag yes">Marketplace (directorio)</span>
+        <span class="tag yes">IA "Julia"</span>
+        <span class="tag yes">MercadoPago</span>
+        <span class="tag no">Foco belleza/salud</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERTICALES AR -->
+  <div class="section-label">Argentina &mdash; Lideres por vertical</div>
+  <table class="pricing">
+    <thead>
+      <tr><th>Vertical</th><th>Lider</th><th>Escala</th><th>Modelo</th><th>Marketplace</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Salud</strong></td>
+        <td>Doctoralia</td>
+        <td>110.000+ especialistas AR</td>
+        <td>ARS 25.000-55.000/mes</td>
+        <td style="color:#34d399">Si (dominante)</td>
+      </tr>
+      <tr>
+        <td><strong>Restaurantes</strong></td>
+        <td>Woki</td>
+        <td>600+ restaurantes AR+CL</td>
+        <td>Comision por comensal</td>
+        <td style="color:#34d399">Si</td>
+      </tr>
+      <tr>
+        <td><strong>Restaurantes premium</strong></td>
+        <td>Meitre</td>
+        <td>522 restaurantes AR</td>
+        <td>N/D</td>
+        <td style="color:#34d399">Si</td>
+      </tr>
+      <tr>
+        <td><strong>Deportes</strong></td>
+        <td>Easycancha</td>
+        <td>1.5M usuarios, 750 clubes</td>
+        <td>Desde ARS 48.500/mes</td>
+        <td style="color:#34d399">Si</td>
+      </tr>
+      <tr>
+        <td><strong>Deportes</strong></td>
+        <td>ATC Sports</td>
+        <td>250.000+ usuarios</td>
+        <td>B2B planes mensuales</td>
+        <td style="color:#34d399">Si</td>
+      </tr>
+      <tr>
+        <td><strong>Fitness/CrossFit</strong></td>
+        <td>CrossHero</td>
+        <td>Nicho funcional</td>
+        <td>~USD 35/mes fijo</td>
+        <td style="color:#ef4444">No</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- GLOBALES -->
+  <div class="section-label">Globales relevantes</div>
+  <table class="pricing">
+    <thead>
+      <tr><th>Plataforma</th><th>Precio</th><th>Marketplace</th><th>En LATAM</th><th>Vertical</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Booksy</strong></td>
+        <td>USD 29.99/mes + 20/staff</td>
+        <td style="color:#34d399">Si (30% 1ra visita)</td>
+        <td style="color:#fbbf24">Solo Mexico</td>
+        <td>Belleza</td>
+      </tr>
+      <tr>
+        <td><strong>SimplyBook.me</strong></td>
+        <td>Gratis (50/mes) - USD 49.90</td>
+        <td style="color:#ef4444">No</td>
+        <td style="color:#fbbf24">Tiene espanol</td>
+        <td>Multi-vertical</td>
+      </tr>
+      <tr>
+        <td><strong>Setmore</strong></td>
+        <td>Gratis (4 users, 200/mes) - USD 5/user</td>
+        <td style="color:#ef4444">No</td>
+        <td style="color:#ef4444">No</td>
+        <td>General</td>
+      </tr>
+      <tr>
+        <td><strong>Vagaro</strong></td>
+        <td>USD 30/mes + 10/calendario</td>
+        <td style="color:#34d399">Si (0% comision)</td>
+        <td style="color:#ef4444">No</td>
+        <td>Belleza/fitness</td>
+      </tr>
+      <tr>
+        <td><strong>MindBody</strong></td>
+        <td>USD 139-599/mes</td>
+        <td style="color:#34d399">Si (20% 1ra compra)</td>
+        <td style="color:#ef4444">Muy limitado</td>
+        <td>Fitness</td>
+      </tr>
+      <tr>
+        <td><strong>Cal.com</strong></td>
+        <td>Gratis (muy generoso) - USD 15/user</td>
+        <td style="color:#ef4444">No</td>
+        <td style="color:#fbbf24">Open source</td>
+        <td>Scheduling B2B</td>
+      </tr>
+      <tr>
+        <td><strong>Treatwell</strong></td>
+        <td>Suscripcion + 35% nuevos</td>
+        <td style="color:#34d399">Si (150K salones EU)</td>
+        <td style="color:#ef4444">Solo Europa</td>
+        <td>Belleza</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="font-size: 11px; color: #6b7280; margin-bottom: 28px; font-style: italic;">
+    De 10 plataformas globales, solo Booksy (Mexico) y SimplyBook.me (generico) tienen alguna presencia en LATAM. Fresha recien arranca. El resto: 0 presencia.
+  </div>
+
+  <!-- OPORTUNIDADES -->
+  <div class="section-label">Oportunidades</div>
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="opp-title">&#127919; Marketplace horizontal</div>
+      <div class="opp-desc">Hoy un consumidor necesita Doctoralia + Woki + Easycancha + WhatsApp. No hay un lugar unico para descubrir y reservar cualquier servicio.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-title">&#128172; WhatsApp nativo</div>
+      <div class="opp-desc">80%+ de negocios gestionan por WhatsApp. AgendaPro lo cobra ARS 7.900/mes extra. Fresha da 20 msgs gratis. Incluirlo generosamente es diferencial.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-title">&#128176; Modelo Fresha para multi-vertical</div>
+      <div class="opp-desc">Free/bajo costo + comision 15-20% por clientes nuevos del marketplace. Alinea incentivos: cobras cuando generas valor.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-title">&#127758; LATAM esta vacio</div>
+      <div class="opp-desc">Globales ausentes, locales fragmentados sin marketplace. AgendaPro y Fresha son las unicas amenazas reales, ambos solo en belleza.</div>
+    </div>
+  </div>
+
+  <!-- AMENAZAS -->
+  <div class="section-label">Amenazas</div>
+  <div class="warn-grid">
+    <div class="warn-card">
+      <div class="warn-title">AgendaPro (USD 35M frescos)</div>
+      <div class="warn-desc">20K+ negocios, IA "Julia", marketplace existente. Si va multi-vertical con ese capital, es la amenaza #1.</div>
+    </div>
+    <div class="warn-card">
+      <div class="warn-title">Fresha (ya opera en AR)</div>
+      <div class="warn-desc">Precios en ARS, salones activos en CABA. Escala global, marketplace probado. Pero: solo belleza, cambio a pago genera friccion.</div>
+    </div>
+    <div class="warn-card">
+      <div class="warn-title">WhatsApp Business</div>
+      <div class="warn-desc">Meta sigue agregando features de booking/catalogo. Muchos negocios sienten que "con WhatsApp alcanza".</div>
+    </div>
+    <div class="warn-card">
+      <div class="warn-title">Verticales establecidos</div>
+      <div class="warn-desc">Doctoralia (salud), Easycancha (deportes), Woki (restaurantes). No van a ceder su terreno facilmente.</div>
+    </div>
+  </div>
+
+  <!-- CALLOUT -->
+  <div class="callout">
+    <div class="callout-title">Insight clave</div>
+    <div class="callout-text">
+      Todos los marketplaces exitosos en Argentina son <strong>verticales aislados</strong> (Doctoralia, Woki, Easycancha). Todos los generalistas (ReservaSimple, Turnito, YaTurno) son <strong>herramientas de agenda sin marketplace</strong>. Nadie combina ambas cosas. Ahi esta el gap.
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>RESERVA+ &bull; Informe competitivo &bull; Marzo 2026 &bull; Fuentes: paginas oficiales de pricing, Capterra, G2, GetLatka, PR Newswire, The Salon Business, SchedulingKit</p>
+  </div>
+</div>
+
+</body>
+</html>

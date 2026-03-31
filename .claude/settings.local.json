@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp:*)",
+      "Bash(python3 -c \":*)",
+      "Bash(python -c \":*)",
+      "Bash(\"C:/Program Files \\(x86\\)/Microsoft/Edge/Application/msedge.exe\" --headless --disable-gpu --print-to-pdf=\"C:/Users/APICIGHELLI/personal/reservas/competencia-resumen.pdf\" --no-margins \"file:///C:/Users/APICIGHELLI/personal/reservas/competencia-resumen.html\")",
+      "Bash(find /c/Users/APICIGHELLI/personal/reservas -maxdepth 3 -type f \\\\\\(-name *.json -o -name *.js -o -name *.tsx -o -name *.ts -o -name *.py -o -name *.jsx \\\\\\))"
+    ]
+  }
+}
