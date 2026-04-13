@@ -120,7 +120,7 @@ const PLANS = [
     period: "/ mes",
     desc: "Para negocios en crecimiento.",
     cta: "Empezar 14 días gratis",
-    ctaStyle: "bg-violet-600 text-white hover:bg-violet-700",
+    ctaStyle: "bg-white text-violet-700 hover:bg-violet-50",
     features: [
       "Profesionales ilimitados",
       "Reservas ilimitadas",
@@ -184,7 +184,7 @@ function Navbar() {
             Ver demo
           </Link>
           <Link
-            href="#precios"
+            href="/registro"
             className="text-sm bg-violet-600 text-white px-4 py-2 rounded-lg hover:bg-violet-700 transition-colors font-medium"
           >
             Empezar gratis
@@ -222,7 +222,7 @@ function Hero() {
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
           <Link
-            href="#precios"
+            href="/registro"
             className="inline-flex items-center justify-center gap-2 bg-violet-600 text-white px-8 py-4 rounded-xl text-base font-semibold hover:bg-violet-700 transition-colors shadow-lg shadow-violet-200"
           >
             Crear mi página gratis
@@ -373,7 +373,7 @@ function HowItWorks() {
         {/* CTA intermedio */}
         <div className="text-center mt-14">
           <Link
-            href="#precios"
+            href="/registro"
             className="inline-flex items-center gap-2 bg-violet-600 text-white px-7 py-3.5 rounded-xl font-semibold hover:bg-violet-700 transition-colors"
           >
             Empezar ahora
@@ -525,7 +525,7 @@ function Pricing() {
               </p>
 
               <Link
-                href="/esencia-studio"
+                href="/registro"
                 className={`block text-center py-3 rounded-xl font-semibold text-sm transition-colors mb-6 ${plan.ctaStyle}`}
               >
                 {plan.cta}
@@ -571,7 +571,7 @@ function FinalCTA() {
           hoy, gratis, sin tarjeta.
         </p>
         <Link
-          href="#precios"
+          href="/registro"
           className="inline-flex items-center gap-2 bg-white text-violet-700 px-10 py-4 rounded-xl font-bold text-base hover:bg-violet-50 transition-colors shadow-lg"
         >
           Crear mi página ahora
