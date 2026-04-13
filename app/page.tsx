@@ -445,7 +445,7 @@ function Testimonials() {
             >
               <StarRating count={t.rating} />
               <p className="text-neutral-700 mt-4 mb-5 leading-relaxed text-sm">
-                "{t.text}"
+                &ldquo;{t.text}&rdquo;
               </p>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-sm font-bold text-violet-700">
